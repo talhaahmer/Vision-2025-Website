@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="assets/images/logo/eye.png" type="image/gif" sizes="16x16">
+    <title>No Helmet No Excuse - Admin Panel</title>
+    <meta name="og:description"
+        content="Build a user-friendly crypto dashboard with FundRows free crypto dashboard template. Enjoy full responsiveness, and customizable for your crypto projects. With FundRows, developers can create a unique crypto admin dashboard that is visually impressive.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="lib/bootstrap_5/bootstrap.min.css">
+    <link rel="stylesheet" href="lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body>
+<!-- Preloader -->
+<div class="preloader position-fixed start-0 top-0 end-0 bottom-0 text-center">
+  <div class="preloader-inner">
+    <img src="assets/images/logo/logomain.png" alt="Loading...">
+    <div class="waviy fw-bold">
+      <span class="d-inline-block">L</span>
+      <span class="d-inline-block">O</span>
+      <span class="d-inline-block">A</span>
+      <span class="d-inline-block">D</span>
+      <span class="d-inline-block">I</span>
+      <span class="d-inline-block">N</span>
+      <span class="d-inline-block">G</span>
+    </div>
+  </div>
+</div>
+
+    
+    <div class="d2c_wrapper">
+        <div class="d2c_sidebar offcanvas-lg offcanvas-start px-2 py-4" tabindex="-1" id="d2c_sidebar">
+            <div class="d-flex flex-column"><a href=""
+                    class="brand-icon"><img class="navbar-brand" src="assets/images/logo/logo1.png" alt="logo"></a>
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item"><a class="nav-link"
+            href="index.html"><span
+                class="d2c_icon"><i class="fas fa-home"></i></span><span>Dashboard</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="bikeregister.html"><span class="d2c_icon"><i
+                    class="fas fa-envelope-open-text"></i></span><span>Register Bikes</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="RegisteredBikes.html"><span class="d2c_icon"><i
+                    class="fas fa-hands-helping"></i></span><span>Show Registered Bikes</span></a></li>
+
+
+
+                    <li class="nav-item"><a class="nav-link" href="ShowChallanspage.html"><span class="d2c_icon"><i
+                    class="far fa-file"></i></span><span>Show  Challens</span></a></li>
+<li class="nav-item">
+  <a class="nav-link" href="logout.html">
+    <span class="d2c_icon"><i class="fas fa-sign-out-alt"></i></span>
+    <span>Logout</span>
+  </a>
+</li>
+
+</ul>
+
+
+            </div>
+        </div>
+
+         
+        <div class="d2c_main p-4">
+            <div class="row align-items-center mb-4">
+                <div class="col-2 d-block d-lg-none"><button class="btn  px-3" type="button"
+                        data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar"><i
+                            class="fa fa-bars p-0"></i></button></div>
+                <div class="col">
+                    <p class="mb-0">Welcome Back</p>
+                    <h4 class="text-capitalize fw-bold">No Helmet No Excuse Admin Panel</h4>
+                </div>
+
+    
+<div class="col-auto d-none d-md-block">
+    <div class="dropdown">
+        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="assets/images/logo/user.png" alt="User" class="rounded-circle me-2" width="36" height="36">
+            <span class="fw-semibold" id="userName"></span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end mt-2 shadow" aria-labelledby="userDropdown">
+            <li class="px-3 py-2">
+                <small class="text-muted">Email:</small><br>
+                <span class="fw-bold" id="userEmail"></span>  
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="logout.html">Logout</a></li>
+        </ul>
+    </div>
+</div>
+
+            </div>
+        
+
+
+
+<section class="bike-registration-section">
+    <div class="container">
+        <div class="form-box shadow-lg rounded p-5 bg-white">
+            <h2 class="mb-4 text-danger text-center fw-bold">🚨 Register Your Bike</h2>
+          <form action="#" method="POST" enctype="multipart/form-data">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <label class="form-label">Owner Name</label>
+            <input type="text" name="ownerName" class="form-control shadow-sm" placeholder="Your name" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control shadow-sm" placeholder="abc@example.com" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" name="phoneNumber" class="form-control shadow-sm" placeholder="+9212345678" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Owner CNIC / National ID</label>
+            <input type="text" name="ownerCNIC" class="form-control shadow-sm" placeholder="12345-6789012-3" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Bike Model</label>
+            <input type="text" name="bikeModel" class="form-control shadow-sm" placeholder="Honda 125" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Registration Number</label>
+            <input type="text" name="regNumber" class="form-control shadow-sm" placeholder="ABC-1234" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Engine Number</label>
+            <input type="text" name="engineNumber" class="form-control shadow-sm" placeholder="EN-12345678" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Chassis Number</label>
+            <input type="text" name="chassisNumber" class="form-control shadow-sm" placeholder="CH-123456789" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">Date of Purchase</label>
+            <input type="date" name="purchaseDate" class="form-control shadow-sm" required>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">City/Province of Registration</label>
+         <select name="registrationCity" class="form-control shadow-sm" required>
+    <option value="">Select City</option>
+    <option value="Karachi">Karachi</option>
+    <option value="Lahore">Lahore</option>
+    <option value="Islamabad">Islamabad</option>
+    <option value="Rawalpindi">Rawalpindi</option>
+    <option value="Faisalabad">Faisalabad</option>
+    <option value="Multan">Multan</option>
+    <option value="Peshawar">Peshawar</option>
+    <option value="Quetta">Quetta</option>
+    <option value="Sialkot">Sialkot</option>
+    <option value="Hyderabad">Hyderabad</option>
+    <option value="Bahawalpur">Bahawalpur</option>
+</select>
+
+        </div>
+        <div class="col-md-12">
+            <label class="form-label">User Address</label>
+            <textarea name="address" class="form-control shadow-sm" placeholder="123 Street, City, ZIP" rows="2" required></textarea>
+        </div>
+    </div>
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-danger px-5 py-2 fw-bold">Register Now</button>
+    </div>
+</form>
+
+        </div>
+    </div>
+</section>
+
+            
+            <div class="d2c_copyright bg-success bg-opacity-10 p-3 text-center mt-4">
+                <p class="mb-0 fw-semibold">© 2025<a href="" target="_blank"
+                        class="fw-bold">Admin </a>, All rights Reserved</p>
+            </div>
+        </div>
+
+
+       
+    </div>
+
+    <script src="lib/jQuery/jquery-3.5.1.min.js"></script>
+    <script src="lib/bootstrap_5/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="assets/js/main.js"></script>
+ 
+    
+
+    <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCp0e0xDuTLM25nBkDSQBM5H5tbcUfmp2g",
+    authDomain: "myloginapp-64c1a.firebaseapp.com",
+    projectId: "myloginapp-64c1a",
+    storageBucket: "myloginapp-64c1a.firebasestorage.app",
+    messagingSenderId: "536075745691",
+    appId: "1:536075745691:web:fbe8cd0a811c71373d093e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app); 
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const email = user.email || "Unknown";
+      const name = user.displayName || email.split('@')[0]; 
+
+      document.getElementById("userName").textContent = name;
+      document.getElementById("userEmail").textContent = email;
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+
+  // Submit  to Firestore
+  const form = document.querySelector("form");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const formData = {
+      ownerName: form.ownerName.value,
+      email: form.email.value,
+      phoneNumber: form.phoneNumber.value,
+      ownerCNIC: form.ownerCNIC.value,
+      bikeModel: form.bikeModel.value,
+      regNumber: form.regNumber.value,
+      engineNumber: form.engineNumber.value,
+      chassisNumber: form.chassisNumber.value,
+      purchaseDate: form.purchaseDate.value,
+      registrationCity: form.registrationCity.value,
+      address: form.address.value,
+      createdAt: new Date().toISOString()
+    };
+
+  try {
+  await addDoc(collection(db, "bikeRegistrations"), formData);
+  Swal.fire({
+    icon: 'success',
+    title: 'Registration Successful!',
+    text: 'Your bike has been registered successfully.',
+    confirmButtonColor: '#e74c3c'  
+  });
+  form.reset();
+} catch (error) {
+  console.error("❌ Error saving to Firestore:", error);
+  Swal.fire({
+    icon: 'error',
+    title: 'Error!',
+    text: 'Something went wrong while saving your data.',
+    confirmButtonColor: '#e74c3c'
+  });
+}
+
+  });
+  
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+
+
+</html>

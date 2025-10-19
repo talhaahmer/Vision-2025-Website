@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="icon" href="assets/images/logo/eye.png" type="image/gif" sizes="16x16">
+    <title>No Helmet No Excuse - Admin Panel</title>
+    <meta name="og:description"
+        content="Build a user-friendly crypto dashboard with FundRows free crypto dashboard template. Enjoy full responsiveness, and customizable for your crypto projects. With FundRows, developers can create a unique crypto admin dashboard that is visually impressive.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="lib/bootstrap_5/bootstrap.min.css">
+    <link rel="stylesheet" href="lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+
+    
+</head>
+
+ <style>
+  
+.action-buttons {
+  display: flex;
+  gap: 10px; 
+  justify-content: center;
+}
+
+
+.action-buttons .btn {
+  min-width: 80px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: 0.2s ease-in-out;
+}
+
+.action-buttons .btn.resend-btn {
+  background-color: #e85d04;
+  color: white;
+  border: none;
+}
+.action-buttons .btn.resend-btn:hover {
+  background-color: #be4e08ff;
+}
+
+
+.action-buttons .btn.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+}
+.action-buttons .btn.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+.card h2 {
+    font-weight: bold;
+  }
+
+    body { background:#f7f7f7; }
+   
+  </style>
+<body>
+<!-- Preloader -->
+<div class="preloader position-fixed start-0 top-0 end-0 bottom-0 text-center">
+  <div class="preloader-inner">
+    <img src="assets/images/logo/logomain.png" alt="Loading...">
+    <div class="waviy fw-bold">
+      <span class="d-inline-block">L</span>
+      <span class="d-inline-block">O</span>
+      <span class="d-inline-block">A</span>
+      <span class="d-inline-block">D</span>
+      <span class="d-inline-block">I</span>
+      <span class="d-inline-block">N</span>
+      <span class="d-inline-block">G</span>
+    </div>
+  </div>
+</div>
+
+
+    <div class="d2c_wrapper">
+        <div class="d2c_sidebar offcanvas-lg offcanvas-start px-2 py-4" tabindex="-1" id="d2c_sidebar">
+            <div class="d-flex flex-column"><a href=""
+                    class="brand-icon"><img class="navbar-brand" src="assets/images/logo/logo1.png" alt="logo"></a>
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item"><a class="nav-link"
+            href="index.html"><span
+                class="d2c_icon"><i class="fas fa-home"></i></span><span>Dashboard</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="bikeregister.html"><span class="d2c_icon"><i
+                    class="fas fa-envelope-open-text"></i></span><span>Register Bikes</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="RegisteredBikes.html"><span class="d2c_icon"><i
+                    class="fas fa-hands-helping"></i></span><span>Show Registered Bikes</span></a></li>
+
+
+                    <li class="nav-item"><a class="nav-link" href="ShowChallanspage.html"><span class="d2c_icon"><i
+                    class="far fa-file"></i></span><span>Show  Challens</span></a></li>
+<li class="nav-item">
+  <a class="nav-link" href="logout.html">
+    <span class="d2c_icon"><i class="fas fa-sign-out-alt"></i></span>
+    <span>Logout</span>
+  </a>
+</li>
+
+</ul>
+
+
+            </div>
+        </div>
+
+         
+        <div class="d2c_main p-4">
+        <div class="row align-items-center mb-4">
+    <div class="col-2 d-block d-lg-none">
+        <button class="btn px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+            <i class="fa fa-bars p-0"></i>
+        </button>
+    </div>
+    <div class="col">
+        <p class="mb-0">Welcome Back</p>
+        <h4 class="text-capitalize fw-bold">
+No Helmet No Excuse Admin Panel
+        </h4>
+    </div>
+
+    
+<div class="col-auto d-none d-md-block">
+    <div class="dropdown">
+        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="assets/images/logo/user.png" alt="User" class="rounded-circle me-2" width="36" height="36">
+            <span class="fw-semibold" id="userName"></span>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end mt-2 shadow" aria-labelledby="userDropdown">
+            <li class="px-3 py-2">
+                <small class="text-muted">Email:</small><br>
+                <span class="fw-bold" id="userEmail"></span>  
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="logout.html">Logout</a></li>
+        </ul>
+    </div>
+</div>
+</div>
+
+  <!-- Challans Table -->
+   <section>
+     <!-- Challans Section -->
+<!-- Challan Summary Cards -->
+<div class="container py-4">
+  <div class="row g-4">
+
+    <div class="col-md-3">
+      <div class="card text-white bg-primary h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Total Challans</h5>
+          <h2 id="totalChallans">--</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-white bg-warning h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Pending</h5>
+          <h2 id="pendingChallans">--</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-white bg-success h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Sent</h5>
+          <h2 id="sentChallans">--</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-white bg-danger h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">Total Fine</h5>
+          <h2>₨ <span id="totalFine">--</span></h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+<!-- Chart Section -->
+<div class="container py-4">
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Challans Trend</h5>
+      <div id="challansChart"></div>
+    </div>
+  </div>
+</div>
+
+
+
+</section>
+
+
+        
+
+            
+            <div class="d2c_copyright bg-success bg-opacity-10 p-3 text-center mt-4">
+                <p class="mb-0 fw-semibold">© 2025<a href="" target="_blank"
+                        class="fw-bold">Admin </a>, All rights Reserved</p>
+            </div>
+        </div>
+
+
+       
+    </div>
+
+    <script src="lib/jQuery/jquery-3.5.1.min.js"></script>
+    <script src="lib/bootstrap_5/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="assets/js/main.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  // Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCp0e0xDuTLM25nBkDSQBM5H5tbcUfmp2g",
+    authDomain: "myloginapp-64c1a.firebaseapp.com",
+    databaseURL: "https://myloginapp-64c1a-default-rtdb.firebaseio.com",
+    projectId: "myloginapp-64c1a",
+    storageBucket: "myloginapp-64c1a.firebasestorage.app",
+    messagingSenderId: "536075745691",
+    appId: "1:536075745691:web:fbe8cd0a811c71373d093e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const email = user.email || "Unknown";
+      const name = user.displayName || email.split('@')[0]; 
+      document.getElementById("userName").textContent = name;
+      document.getElementById("userEmail").textContent = email;
+      loadChallans();
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+
+  async function loadChallans() {
+    let total = 0;
+    let pending = 0;
+    let sent = 0;
+    let fineTotal = 0;
+
+    const countsByDate = {};  // For chart
+
+    try {
+      const querySnapshot = await getDocs(collection(db, "challans"));
+
+      querySnapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        total++;
+
+        const status = (data.status || "Pending").toLowerCase();
+        if (status === "pending") pending++;
+        else sent++;
+
+        fineTotal += parseInt(data.fine || 0);
+
+        // Chart Data Grouping by Date
+        const rawDate = data.date || null;
+        if (rawDate) {
+          // Normalize date to YYYY-MM-DD
+          const normalizedDate = new Date(rawDate).toISOString().split('T')[0];
+          countsByDate[normalizedDate] = (countsByDate[normalizedDate] || 0) + 1;
+        }
+      });
+
+      // Update Summary Cards
+      document.getElementById("totalChallans").textContent = total;
+      document.getElementById("pendingChallans").textContent = pending;
+      document.getElementById("sentChallans").textContent = sent;
+      document.getElementById("totalFine").textContent = fineTotal.toLocaleString();
+
+      // Prepare Data for Chart
+      const dates = Object.keys(countsByDate).sort();
+      const values = dates.map(date => countsByDate[date]);
+
+      // Render Chart using ApexCharts
+      const options = {
+        chart: {
+          type: 'line',
+          height: 300,
+          toolbar: { show: false }
+        },
+        series: [{
+          name: 'Challans',
+          data: values
+        }],
+        xaxis: {
+          categories: dates,
+          title: { text: 'Date' }
+        },
+        yaxis: {
+          title: { text: 'No. of Challans' },
+          min: 0
+        },
+        stroke: {
+          curve: 'smooth'
+        },
+        tooltip: {
+          x: { format: 'yyyy-MM-dd' }
+        }
+      };
+
+      const chartContainer = document.querySelector("#challansChart");
+      if (chartContainer) {
+        const chart = new ApexCharts(chartContainer, options);
+        chart.render();
+      }
+
+    } catch (error) {
+      console.error("Error fetching challan data:", error);
+      document.getElementById("totalChallans").textContent = "N/A";
+      document.getElementById("pendingChallans").textContent = "N/A";
+      document.getElementById("sentChallans").textContent = "N/A";
+      document.getElementById("totalFine").textContent = "N/A";
+    }
+  }
+
+</script>
+
+
+
+    
+</body>
+
+
+</html>

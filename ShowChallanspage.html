@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="icon" href="assets/images/logo/eye.png" type="image/gif" sizes="16x16">
+    <title>No Helmet No Excuse - Admin Panel</title>
+    <meta name="og:description"
+        content="Build a user-friendly crypto dashboard with FundRows free crypto dashboard template. Enjoy full responsiveness, and customizable for your crypto projects. With FundRows, developers can create a unique crypto admin dashboard that is visually impressive.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="lib/bootstrap_5/bootstrap.min.css">
+    <link rel="stylesheet" href="lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+
+
+    <style>
+  
+.action-buttons {
+  display: flex;
+  gap: 10px; 
+  justify-content: center;
+}
+
+
+.action-buttons .btn {
+  min-width: 80px;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: 0.2s ease-in-out;
+}
+
+.action-buttons .btn.resend-btn {
+  background-color: #e85d04;
+  color: white;
+  border: none;
+}
+.action-buttons .btn.resend-btn:hover {
+  background-color: #be4e08ff;
+}
+
+
+.action-buttons .btn.delete-btn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+}
+.action-buttons .btn.delete-btn:hover {
+  background-color: #c0392b;
+}
+
+
+    body { background:#f7f7f7; }
+    .invoice-card {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #222;
+      max-width: 850px;
+      margin:auto;
+      border:2px solid #222;
+    }
+    .invoice-card h5 { color:#444; }
+    .invoice-card p { font-size:14px; margin:2px 0; }
+  </style>
+
+</head>
+
+<body>
+<!-- Preloader -->
+<div class="preloader position-fixed start-0 top-0 end-0 bottom-0 text-center">
+  <div class="preloader-inner">
+    <img src="assets/images/logo/logomain.png" alt="Loading...">
+    <div class="waviy fw-bold">
+      <span class="d-inline-block">L</span>
+      <span class="d-inline-block">O</span>
+      <span class="d-inline-block">A</span>
+      <span class="d-inline-block">D</span>
+      <span class="d-inline-block">I</span>
+      <span class="d-inline-block">N</span>
+      <span class="d-inline-block">G</span>
+    </div>
+  </div>
+</div>
+
+
+
+    <div class="d2c_wrapper">
+        <div class="d2c_sidebar offcanvas-lg offcanvas-start px-2 py-4" tabindex="-1" id="d2c_sidebar">
+            <div class="d-flex flex-column"><a href=""
+                    class="brand-icon"><img class="navbar-brand" src="assets/images/logo/logo1.png" alt="logo"></a>
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item"><a class="nav-link"
+            href="index.html"><span
+                class="d2c_icon"><i class="fas fa-home"></i></span><span>Dashboard</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="bikeregister.html"><span class="d2c_icon"><i
+                    class="fas fa-envelope-open-text"></i></span><span>Register Bikes</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="RegisteredBikes.html"><span class="d2c_icon"><i
+                    class="fas fa-hands-helping"></i></span><span>Show Registered Bikes</span></a></li>
+
+
+
+                    <li class="nav-item"><a class="nav-link" href="ShowChallanspage.html"><span class="d2c_icon"><i
+                    class="far fa-file"></i></span><span>Show  Challens</span></a></li>
+<li class="nav-item">
+  <a class="nav-link" href="logout.html">
+    <span class="d2c_icon"><i class="fas fa-sign-out-alt"></i></span>
+    <span>Logout</span>
+  </a>
+</li>
+
+</ul>
+
+            </div>
+        </div>
+
+         
+        <div class="d2c_main p-4">
+        <div class="row align-items-center mb-4">
+    <div class="col-2 d-block d-lg-none">
+        <button class="btn px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+            <i class="fa fa-bars p-0"></i>
+        </button>
+    </div>
+    <div class="col">
+        <p class="mb-0">Welcome Back</p>
+        <h4 class="text-capitalize fw-bold">
+No Helmet No Excuse Admin Panel
+        </h4>
+    </div>
+
+    
+<div class="col-auto d-none d-md-block">
+    <div class="dropdown">
+        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="assets/images/logo/user.png" alt="User" class="rounded-circle me-2" width="36" height="36">
+            <span class="fw-semibold" id="userName"></span>  
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end mt-2 shadow" aria-labelledby="userDropdown">
+            <li class="px-3 py-2">
+                <small class="text-muted">Email:</small><br>
+                <span class="fw-bold" id="userEmail"></span>  
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="logout.html">Logout</a></li>
+        </ul>
+    </div>
+</div>
+
+</div>
+
+
+
+      <!-- Challans Table -->
+      <div class="container py-5">
+        <div class="card shadow-lg p-4">
+          <h2 class="text-center fw-bold mb-4">📑 All Generated Challans</h2>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center align-middle">
+              <thead class="table-dark">
+                <tr>
+                  <th>#</th>
+                  <th>Reg. Number</th>
+                  <th>Owner Name</th>
+                  <th>Reason</th>
+                  <th>Fine (PKR)</th>
+                  <th>Date</th>
+                      <th>Status</th> 
+
+                  <th>Action</th>
+                  
+                </tr>
+              </thead>
+              <tbody id="challansTableBody"></tbody>
+
+
+            </table>
+          </div>
+        </div>
+      </div>    
+
+            
+            <div class="d2c_copyright bg-success bg-opacity-10 p-3 text-center mt-4">
+                <p class="mb-0 fw-semibold">© 2025<a href=""
+                        class="fw-bold">Admin </a>, All rights Reserved</p>
+            </div>
+        </div>
+
+
+       
+    </div>
+
+<!-- Libraries -->
+<script src="lib/jQuery/jquery-3.5.1.min.js"></script>
+<script src="lib/bootstrap_5/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="assets/js/main.js"></script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getFirestore, collection, getDocs, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  // Firebase Config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCp0e0xDuTLM25nBkDSQBM5H5tbcUfmp2g",
+    authDomain: "myloginapp-64c1a.firebaseapp.com",
+    projectId: "myloginapp-64c1a",
+    storageBucket: "myloginapp-64c1a.firebasestorage.app",
+    messagingSenderId: "536075745691",
+    appId: "1:536075745691:web:fbe8cd0a811c71373d093e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  const challansTableBody = document.getElementById("challansTableBody");
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const email = user.email || "Unknown";
+      const name = user.displayName || email.split('@')[0]; 
+      document.getElementById("userName").textContent = name;
+      document.getElementById("userEmail").textContent = email;
+      loadChallans();
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+
+
+  async function loadChallans() {
+    challansTableBody.innerHTML = "";
+    try {
+      const querySnapshot = await getDocs(collection(db, "challans"));
+      if (querySnapshot.empty) {
+        challansTableBody.innerHTML = `<tr><td colspan="8">No challans found.</td></tr>`;
+        return;
+      }
+
+      let count = 1;
+      querySnapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const row = `
+          <tr>
+            <td>${count++}</td>
+            <td>${data.regNumber || ''}</td>
+            <td>${data.ownerName || ''}</td>
+            <td>${data.reason || ''}</td>
+            <td>${data.fine || ''}</td>
+            <td>${data.date || ''}</td>
+            <td><span class="badge ${data.status === "Resent" ? "bg-warning" : data.status === "Sent" ? "bg-success" : "bg-secondary"}">
+                ${data.status || "Pending"}
+            </span></td>
+       <td>
+  <div class="action-buttons">
+
+    <button class="btn btn-sm delete-btn" data-id="${docSnap.id}">Delete</button>
+  </div>
+</td>
+
+          </tr>
+        `;
+        challansTableBody.insertAdjacentHTML("beforeend", row);
+      });
+    } catch (error) {
+      console.error("❌ Error loading challans:", error);
+      challansTableBody.innerHTML = `<tr><td colspan="8">Error loading challans.</td></tr>`;
+    }
+  }
+
+ 
+  document.addEventListener("click", async (e) => {
+    const id = e.target.getAttribute("data-id");
+
+ 
+    if (e.target.classList.contains("delete-btn")) {
+      const result = await Swal.fire({
+        title: 'Are you sure?',
+        text: "This challan will be permanently deleted!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e74c3c',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: 'Yes, delete it!'
+      });
+
+      if (result.isConfirmed) {
+        try {
+          await deleteDoc(doc(db, "challans", id));
+          Swal.fire("Deleted!", "Challan has been deleted.", "success");
+          loadChallans();
+        } catch (err) {
+          console.error("❌ Error deleting:", err);
+          Swal.fire("Error!", "Failed to delete challan.", "error");
+        }
+      }
+    }
+
+    
+  });
+</script>
+
+  
+
+</body>
+</html>

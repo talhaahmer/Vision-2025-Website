@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logging Out...</title>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+    import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyCp0e0xDuTLM25nBkDSQBM5H5tbcUfmp2g",
+      authDomain: "myloginapp-64c1a.firebaseapp.com",
+      projectId: "myloginapp-64c1a",
+      storageBucket: "myloginapp-64c1a.firebasestorage.app",
+      messagingSenderId: "536075745691",
+      appId: "1:536075745691:web:fbe8cd0a811c71373d093e"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    signOut(auth)
+      .then(() => {
+        Swal.fire({
+          icon: 'success',
+          title: 'Logged Out',
+          text: 'You have been successfully logged out.',
+          confirmButtonColor: '#d33',
+          timer: 2000,
+          showConfirmButton: false
+        });
+
+      
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 2000);
+      })
+      .catch((error) => {
+        Swal.fire({
+          icon: 'error',
+          title: 'Logout Failed!',
+          text: error.message,
+          confirmButtonColor: '#d33'
+        }).then(() => {
+          window.location.href = "index.html";
+        });
+      });
+
+        /////////////////////////
+  Swal.fire({
+  toast: true,
+  position: 'top-end',
+  icon: 'success',
+  title: 'Bike registered!',
+  showConfirmButton: false,
+  timer: 3000,
+  timerProgressBar: true
+});
+
+  </script>
+</body>
+</html>

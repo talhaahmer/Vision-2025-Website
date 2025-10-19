@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <link rel="icon" href="assets/images/logo/eye.png" type="image/gif" sizes="16x16">
+    <title>No Helmet No Excuse - Admin Panel</title>
+    <meta name="og:description"
+        content="Build a user-friendly crypto dashboard with FundRows free crypto dashboard template. Enjoy full responsiveness, and customizable for your crypto projects. With FundRows, developers can create a unique crypto admin dashboard that is visually impressive.">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="lib/bootstrap_5/bootstrap.min.css">
+    <link rel="stylesheet" href="lib/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/global.css">
+
+</head>
+
+<body>
+<!-- Preloader -->
+<div class="preloader position-fixed start-0 top-0 end-0 bottom-0 text-center">
+  <div class="preloader-inner">
+    <img src="assets/images/logo/logomain.png" alt="Loading...">
+    <div class="waviy fw-bold">
+      <span class="d-inline-block">L</span>
+      <span class="d-inline-block">O</span>
+      <span class="d-inline-block">A</span>
+      <span class="d-inline-block">D</span>
+      <span class="d-inline-block">I</span>
+      <span class="d-inline-block">N</span>
+      <span class="d-inline-block">G</span>
+    </div>
+  </div>
+</div>
+
+
+      <div class="d2c_wrapper">
+        <div class="d2c_sidebar offcanvas-lg offcanvas-start px-2 py-4" tabindex="-1" id="d2c_sidebar">
+            <div class="d-flex flex-column"><a href=""
+                    class="brand-icon"><img class="navbar-brand" src="assets/images/logo/logo1.png" alt="logo"></a>
+
+<ul class="navbar-nav flex-grow-1">
+    <li class="nav-item"><a class="nav-link"
+            href="index.html"><span
+                class="d2c_icon"><i class="fas fa-home"></i></span><span>Dashboard</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="bikeregister.html"><span class="d2c_icon"><i
+                    class="fas fa-envelope-open-text"></i></span><span>Register Bikes</span></a></li>
+
+    <li class="nav-item"><a class="nav-link" href="RegisteredBikes.html"><span class="d2c_icon"><i
+                    class="fas fa-hands-helping"></i></span><span>Show Registered Bikes</span></a></li>
+
+ 
+
+                    <li class="nav-item"><a class="nav-link" href="ShowChallanspage.html"><span class="d2c_icon"><i
+                    class="far fa-file"></i></span><span>Show  Challens</span></a></li>
+<li class="nav-item">
+  <a class="nav-link" href="logout.html">
+    <span class="d2c_icon"><i class="fas fa-sign-out-alt"></i></span>
+    <span>Logout</span>
+  </a>
+</li>
+
+</ul>
+
+
+            </div>
+        </div>
+
+         
+        <div class="d2c_main p-4">
+        <div class="row align-items-center mb-4">
+    <div class="col-2 d-block d-lg-none">
+        <button class="btn px-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#d2c_sidebar" aria-controls="d2c_sidebar">
+            <i class="fa fa-bars p-0"></i>
+        </button>
+    </div>
+    <div class="col">
+        <p class="mb-0">Welcome Back</p>
+        <h4 class="text-capitalize fw-bold">
+No Helmet No Excuse Admin Panel
+        </h4>
+    </div>
+
+    
+<div class="col-auto d-none d-md-block">
+    <div class="dropdown">
+        <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="assets/images/logo/user.png" alt="User" class="rounded-circle me-2" width="36" height="36">
+            <span class="fw-semibold" id="userName"></span> 
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end mt-2 shadow" aria-labelledby="userDropdown">
+            <li class="px-3 py-2">
+                <small class="text-muted">Email:</small><br>
+                <span class="fw-bold" id="userEmail"></span>  
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="logout.html">Logout</a></li>
+        </ul>
+    </div>
+</div>
+
+</div>
+
+<div >
+  
+
+    <section class="bike-registration-section">
+    <div class="container">
+        <div class="form-box shadow-lg rounded p-5 bg-white">
+            <h2 class="mb-4 text-danger text-center fw-bold">✏️ Edit Bike Registration</h2>
+            <form id="editForm">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <label class="form-label">Owner Name</label>
+                        <input type="text" class="form-control shadow-sm" id="ownerName" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control shadow-sm" id="email" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Bike Model</label>
+                        <input type="text" class="form-control shadow-sm" id="bikeModel" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Registration Number</label>
+                        <input type="text" class="form-control shadow-sm" id="regNumber" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Engine Number</label>
+                        <input type="text" class="form-control shadow-sm" id="engineNumber" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Chassis Number</label>
+                        <input type="text" class="form-control shadow-sm" id="chassisNumber" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">CNIC</label>
+                        <input type="text" class="form-control shadow-sm" id="ownerCNIC" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phone</label>
+                        <input type="text" class="form-control shadow-sm" id="phoneNumber" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Purchase Date</label>
+                        <input type="date" class="form-control shadow-sm" id="purchaseDate" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control shadow-sm" id="address" />
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <input type="submit" value="Update" class="btn btn-danger px-5 py-2 fw-bold" />
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+
+        
+
+            
+            <div class="d2c_copyright bg-success bg-opacity-10 p-3 text-center mt-4">
+                <p class="mb-0 fw-semibold">© 2025<a href="" target="_blank"
+                        class="fw-bold">Admin </a>, All rights Reserved</p>
+            </div>
+        </div>
+
+
+       
+    </div>
+
+    <script src="lib/jQuery/jquery-3.5.1.min.js"></script>
+    <script src="lib/bootstrap_5/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="assets/js/main.js"></script>
+  
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+  import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  // Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyCp0e0xDuTLM25nBkDSQBM5H5tbcUfmp2g",
+    authDomain: "myloginapp-64c1a.firebaseapp.com",
+    projectId: "myloginapp-64c1a",
+    storageBucket: "myloginapp-64c1a.firebasestorage.app",
+    messagingSenderId: "536075745691",
+    appId: "1:536075745691:web:fbe8cd0a811c71373d093e"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);   
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      const email = user.email || "Unknown";
+      const name = user.displayName || email.split('@')[0]; 
+      document.getElementById("userName").textContent = name;
+      document.getElementById("userEmail").textContent = email;
+      loadBikeData();
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+
+  
+  const params = new URLSearchParams(window.location.search);
+  const docId = params.get("id");
+  const docRef = doc(db, "bikeRegistrations", docId);
+
+  async function loadBikeData() {
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      document.getElementById("ownerName").value = data.ownerName || '';
+      document.getElementById("email").value = data.email || '';
+      document.getElementById("bikeModel").value = data.bikeModel || '';
+      document.getElementById("regNumber").value = data.regNumber || '';
+      document.getElementById("engineNumber").value = data.engineNumber || '';
+      document.getElementById("chassisNumber").value = data.chassisNumber || '';
+      document.getElementById("ownerCNIC").value = data.ownerCNIC || '';
+      document.getElementById("phoneNumber").value = data.phoneNumber || '';
+      document.getElementById("purchaseDate").value = data.purchaseDate || '';
+      document.getElementById("address").value = data.address || '';
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Bike Not Found',
+        text: 'No record found for this bike.',
+        confirmButtonColor: '#d33'
+      }).then(() => {
+        window.location.href = "RegisteredBikes.html";
+      });
+    }
+  }
+
+  
+  document.getElementById("editForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const updatedData = {
+      ownerName: document.getElementById("ownerName").value,
+      email: document.getElementById("email").value,
+      bikeModel: document.getElementById("bikeModel").value,
+      regNumber: document.getElementById("regNumber").value,
+      engineNumber: document.getElementById("engineNumber").value,
+      chassisNumber: document.getElementById("chassisNumber").value,
+      ownerCNIC: document.getElementById("ownerCNIC").value,
+      phoneNumber: document.getElementById("phoneNumber").value,
+      purchaseDate: document.getElementById("purchaseDate").value,
+      address: document.getElementById("address").value
+    };
+
+    try {
+      await updateDoc(docRef, updatedData);
+      Swal.fire({
+        icon: 'success',
+        title: 'Update Successful',
+        text: 'Bike information updated successfully.',
+        confirmButtonColor: '#3085d6'
+      }).then(() => {
+        window.location.href = "RegisteredBikes.html";
+      });
+    } catch (err) {
+      console.error("Error updating document:", err);
+      Swal.fire({
+        icon: 'error',
+        title: 'Update Failed',
+        text: 'Something went wrong while updating.',
+        confirmButtonColor: '#d33'
+      });
+    }
+  });
+</script>
+
+
+
+
+    
+</body>
+
+
+</html>
